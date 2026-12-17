@@ -22,11 +22,11 @@ Starts a workflow for each new record, across every event you run.
 | New Contact | Someone is added to your contacts |
 | New Customer Refund | A customer's own refund request is paid back to them |
 | New Order | A customer pays for tickets |
-| New Organizer Refund | A refund you issued is paid back to a customer |
+| New Organizer Refund | A refund you issued is paid back to a customer. On a new event it starts once per refunded ticket, or once per refund made in your Stripe dashboard, and only on the Loopyah Instant Trigger |
 | New Point-of-Sale Sale | You take an in-person sale with Tap to Pay |
 | New Review | A guest reviews one of your events |
 | New Sponsor Application | A sponsor applies to one of your events |
-| Payout Paid | Loopyah sends a payout to your bank |
+| Payout Paid | A payout for an older event has been paid. A new event's payouts are in your Stripe dashboard and don't start it |
 
 - **Organizer:** leave it empty to use your own account, or pick an organizer whose team you're on. Your team role decides what you can read.
 - **First run:** a workflow switched on for the first time starts from your newest record and doesn't replay your history. Changing the trigger, the Organizer or the Loopyah account starts fresh the same way.

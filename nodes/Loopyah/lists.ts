@@ -82,7 +82,8 @@ export const LISTS: LoopyahList[] = [
 		value: 'refund',
 		type: 'refund.paid',
 		name: 'New Organizer Refund',
-		description: 'A refund you issued for any of your events is complete',
+		description:
+			'A refund you issued for any of your events is complete. On a new event it starts once per refunded ticket, or once per refund made in your Stripe dashboard, and only on the Loopyah Instant Trigger.',
 		path: '/data/creator-ticket-refund-intents',
 		rows: 'data',
 		id: ['id'],
@@ -122,7 +123,8 @@ export const LISTS: LoopyahList[] = [
 		value: 'payout',
 		type: 'payout.paid',
 		name: 'Payout Paid',
-		description: 'A payout for your tickets, point-of-sale sales or a sponsorship has been paid',
+		description:
+			"A payout for your tickets, point-of-sale sales or a sponsorship has been paid. Only for older events, whose payouts are in Loopyah. A new event's payouts are in your Stripe dashboard and don't start it.",
 		path: '/data/creator-paid-payouts',
 		rows: 'data',
 		id: ['ticketPayout.id', 'posPayout.id', 'sponsorshipPayout.id'],
