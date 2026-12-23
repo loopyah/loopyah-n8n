@@ -6,7 +6,7 @@ import type {
 	IPollFunctions,
 } from 'n8n-workflow';
 import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
-import { at, LISTS, type LoopyahList, recordTime } from './lists';
+import { at, LISTS, type LoopyahList, recordTime, TRIGGER_OPTIONS } from './lists';
 import { MAX_PAGES, remember, type SeenState, takeNew, upgrade } from './newRecords';
 import { CREDENTIAL, getOrganizers, request } from './request';
 
@@ -35,7 +35,7 @@ export class LoopyahTrigger implements INodeType {
 		name: 'loopyahTrigger',
 		icon: { light: 'file:loopyah.svg', dark: 'file:loopyah.dark.svg' },
 		group: ['trigger'],
-		version: 1,
+		version: [1, 1.1],
 		subtitle: '={{$parameter["event"]}}',
 		description: 'Starts the workflow when something happens in Loopyah',
 		defaults: {
@@ -57,7 +57,7 @@ export class LoopyahTrigger implements INodeType {
 				type: 'options',
 				required: true,
 				default: 'order',
-				options: LISTS.map(({ value, name, description }) => ({ value, name, description })),
+				options: TRIGGER_OPTIONS,
 			},
 			{
 				displayName: 'Organizer Name or ID',

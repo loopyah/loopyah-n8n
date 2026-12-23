@@ -26,7 +26,6 @@ Starts a workflow for each new record, across every event you run.
 | New Point-of-Sale Sale | You take an in-person sale with Tap to Pay |
 | New Review | A guest reviews one of your events |
 | New Sponsor Application | A sponsor applies to one of your events |
-| Payout Paid | A payout for an older event has been paid. A new event's payouts are in your Stripe dashboard and don't start it |
 
 - **Organizer:** leave it empty to use your own account, or pick an organizer whose team you're on. Your team role decides what you can read.
 - **First run:** a workflow switched on for the first time starts from your newest record and doesn't replay your history. Changing the trigger, the Organizer or the Loopyah account starts fresh the same way.

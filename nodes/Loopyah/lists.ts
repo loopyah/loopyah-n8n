@@ -1,4 +1,4 @@
-import type { IDataObject } from 'n8n-workflow';
+import type { IDataObject, INodePropertyOptions } from 'n8n-workflow';
 
 export interface LoopyahList {
 	value: string;
@@ -14,6 +14,8 @@ export interface LoopyahList {
 	happenedAt: string[];
 	// The Loopyah webhook the instant trigger subscribes to.
 	type: string;
+	// No new event starts it, so only workflows saved on version 1 of a trigger still offer it.
+	retired?: boolean;
 }
 
 export const at = (record: IDataObject, path: string): unknown =>
@@ -121,6 +123,7 @@ export const LISTS: LoopyahList[] = [
 	},
 	{
 		value: 'payout',
+		retired: true,
 		type: 'payout.paid',
 		name: 'Payout Paid',
 		description:
@@ -135,3 +138,10 @@ export const LISTS: LoopyahList[] = [
 		],
 	},
 ];
+
+export const TRIGGER_OPTIONS: INodePropertyOptions[] = LISTS.map(({ value, name, description, retired }) => ({
+	value,
+	name,
+	description,
+	...(retired && { displayOptions: { show: { '@version': [1] } } }),
+}));

@@ -141,6 +141,19 @@ describe('activating', () => {
 		});
 	});
 
+	test('Payout Paid is offered only to workflows saved on version 1', () => {
+		const { properties, version } = trigger.description;
+		const offered = (typeVersion) =>
+			properties[0].options
+				.filter((i) => i.displayOptions?.show['@version'].includes(typeVersion) ?? true)
+				.map((i) => i.value);
+
+		assert.deepEqual(version, [1, 1.1]);
+		assert.equal(offered(1).includes('payout'), true);
+		assert.equal(offered(1.1).includes('payout'), false);
+		assert.equal(offered(1.1).length, offered(1).length - 1);
+	});
+
 	test('subscribes again when the workflow address changes', async () => {
 		const context = activating({
 			state: { secret: SECRET, url: 'https://old.example/webhook', webhookId: 'sub_0' },
